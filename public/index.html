@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#113c3b" />
+    <meta name="description" content="BulletinUs connects San José neighbors with trusted local help." />
+    <title>BulletinUs.org · Help is closer than you think</title>
+    <script>
+      (function () {
+        try {
+          var saved = JSON.parse(localStorage.getItem('bulletinus-settings') || '{}');
+          if (saved.darkMode) document.documentElement.classList.add('theme-dark-preload');
+          if (saved.largeText) document.documentElement.classList.add('large-type-preload');
+        } catch (_) {}
+      }());
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div id="toast-region" aria-live="polite"></div>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="BulletinUs.org home"><span class="brand-mark">✦</span><span>BulletinUs<small>.org</small></span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#how-it-works">How BulletinUs works</a><a href="#about">About us</a><a href="#requests">The board</a><a href="#local">Safety & resources</a>
+      </nav>
+      <div class="header-actions"><button class="text-button" data-action="open-login">Sign in</button><button class="button button-dark small" data-action="open-register">Join the neighborhood <span>→</span></button></div>
+      <button class="menu-button" data-action="toggle-menu" aria-label="Toggle navigation">☰</button>
+    </header>
+
+    <main>
+      <section class="hero section" id="home">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="pulse-dot"></span> A citywide help network · San José</div>
+          <h1>Help starts<br /><em>closer than you think.</em></h1>
+          <p class="hero-lede">BulletinUs brings requests, resources, and reliable neighbors together—one neighborhood at a time.</p>
+          <div class="hero-actions"><button class="button button-coral" data-action="open-register" data-role="senior">I need a hand <span>↗</span></button><button class="button button-outline" data-action="open-register" data-role="volunteer">I want to help <span>↗</span></button></div>
+          <div class="trust-row"><div class="avatar-stack"><span class="avatar a1">M</span><span class="avatar a2">J</span><span class="avatar a3">S</span><span class="avatar a4">+</span></div><div><strong>Neighbors helping neighbors</strong><span>built for every San José neighborhood</span></div></div>
+        </div>
+        <div class="hero-art" aria-label="Illustration of neighbors helping each other">
+          <div class="sun-shape"></div><div class="art-card-note note-one"><span>✓</span><div><strong>Trusted by design</strong><small>Safety is our foundation</small></div></div><div class="art-card-note note-two"><span>⌁</span><div><strong>Citywide, neighbor-led</strong><small>Find help close to home</small></div></div>
+          <div class="person person-back"><div class="hair"></div><div class="head"></div><div class="body"></div><div class="arm"></div></div><div class="person person-front"><div class="hair"></div><div class="head"></div><div class="body"></div><div class="arm"></div></div><div class="plant"><i></i><i></i><i></i><b></b></div><div class="ground"></div>
+        </div>
+      </section>
+
+      <section class="stat-strip"><div><strong>01</strong><span>One local network</span></div><div><strong>24/7</strong><span>Requests can be posted anytime</span></div><div><strong>100%</strong><span>Neighbor-first and human</span></div><div class="strip-note">Small acts.<br /><em>Big belonging.</em></div></section>
+
+      <section class="section how-section" id="how-it-works"><div class="section-heading"><div><div class="eyebrow">A little help goes a long way</div><h2>One board.<br /><em>A city of neighbors.</em></h2></div><p>Whether you need support or have support to give, BulletinUs makes the next step feel clear.</p></div><div class="steps"><article class="step-card"><div class="step-number">01</div><div class="step-icon coral-bg">♧</div><h3>Post what you need</h3><p>Share a request in a few friendly words and choose the neighborhood where help is needed.</p><a href="#requests">See the board <span>↗</span></a></article><article class="step-card featured-step"><div class="step-number">02</div><div class="step-icon mint-bg">♡</div><h3>Find your people</h3><p>Connect with a nearby volunteer, senior, or local resource that fits the moment.</p><a href="#local">See how trust works <span>↗</span></a></article><article class="step-card"><div class="step-number">03</div><div class="step-icon yellow-bg">✦</div><h3>Keep it moving</h3><p>Match, message, and make one small action easier for someone close to home.</p><a href="#home">Start a good turn <span>↗</span></a></article></div></section>
+
+      <section class="request-section section" id="requests"><div class="section-heading request-heading"><div><div class="eyebrow">Right now across San José</div><h2>The community<br /><em>bulletin board.</em></h2></div><button class="button button-dark" data-action="open-request">Post a request <span>＋</span></button></div><div class="board-frame"><div class="board-topline"><div><strong>Neighborhood notes</strong><span>Real requests from people nearby</span></div><span class="board-pin" aria-hidden="true">●</span></div><div class="filters"><button class="filter active" data-filter="all">All requests</button><button class="filter" data-filter="rides">Rides</button><button class="filter" data-filter="groceries">Groceries</button><button class="filter" data-filter="technology">Technology</button><button class="filter" data-filter="companionship">Companionship</button><label class="filter-location">⌖ <select id="neighborhood-filter" aria-label="Filter by San José neighborhood"><option value="all">All San José neighborhoods</option><option value="Almaden">Almaden Valley</option><option value="Willow Glen">Willow Glen</option><option value="Cambrian Park">Cambrian Park</option><option value="West San Jose">West San José</option><option value="Downtown">Downtown San José</option><option value="Evergreen">Evergreen</option><option value="Berryessa">Berryessa</option><option value="Rose Garden">Rose Garden</option><option value="Santa Teresa">Santa Teresa</option><option value="Japantown">Japantown</option></select></label></div><div id="request-grid" class="request-grid"><div class="loading-state">Loading local requests…</div></div></div></section>
+
+      <section class="local-section section" id="local"><div class="local-panel"><div class="local-copy"><div class="eyebrow light">More than a match</div><h2>Citywide support,<br /><em>when it matters.</em></h2><p>Sometimes the right answer is a friendly neighbor. Sometimes it’s a professional resource. BulletinUs makes both easier to find.</p><button class="button button-cream" data-action="open-resources">Explore local resources <span>↗</span></button></div><div class="resource-list"><a class="resource-item" href="https://www.santaclaraca.gov/our-city/departments-a-f/fire-department/community-resources/2-1-1-santa-clara-county" target="_blank" rel="noopener noreferrer"><span class="resource-icon">✚</span><div><strong>Santa Clara County 2-1-1</strong><small>Official info · Call 211 for free 24/7 referrals</small></div><b>↗</b></a><a class="resource-item" href="https://www.sanjoseca.gov/your-government/departments-offices/parks-recreation-neighborhood-services/senior-services" target="_blank" rel="noopener noreferrer"><span class="resource-icon">♥</span><div><strong>San José senior services</strong><small>Official city programs and support for older adults</small></div><b>↗</b></a><a class="resource-item" href="https://santaclara.courts.ca.gov/self-help/self-help-centerflf-office/free-low-cost-legal-help" target="_blank" rel="noopener noreferrer"><span class="resource-icon">♧</span><div><strong>Free and low-cost legal help</strong><small>Official Santa Clara County Superior Court resource directory</small></div><b>↗</b></a><a class="resource-item" href="tel:911"><span class="resource-icon">◉</span><div><strong>Emergency? Call 911</strong><small>Direct phone action for immediate danger or medical emergencies</small></div><b>↗</b></a></div></div></section>
+      <section class="quote-section section"><div class="quote-mark">“</div><blockquote>The best kind of help is the kind that makes a city feel smaller.</blockquote><div class="quote-author"><span class="avatar a5">B</span><span><strong>The BulletinUs community</strong><small>San José, California</small></span></div></section>
+    </main>
+
+    <section class="legal-strip section" aria-label="Legal information"><article id="privacy"><div class="eyebrow">Privacy</div><h2>Your information stays yours.</h2><p>BulletinUs only uses account details to coordinate support, protect the community, and improve the service. We never sell personal information.</p></article><article id="terms"><div class="eyebrow">Terms</div><h2>Kindness with boundaries.</h2><p>Use BulletinUs honestly, respect other neighbors, keep sensitive information private, and report anything unsafe to an admin.</p></article></section>
+    <section class="about-section section" id="about"><div class="about-layout"><div class="about-intro"><div class="eyebrow">Our story · BulletinUs</div><h2>Built by students who wanted to make showing up easier.</h2><p class="about-lede">BulletinUs began when three high schoolers came together over one summer with a simple question: what if getting help nearby felt as easy as asking a neighbor?</p></div><div class="about-copy"><p>We saw that seniors, caregivers, and people going through a difficult season often have real needs that do not fit neatly into a form or a directory. At the same time, many volunteers want to help but do not know where to begin, who needs support, or how to follow through safely.</p><p>So we created BulletinUs to bring those two sides closer together. It is a neighborhood-first place to post a request, find a possible job, ask a question, message a trusted person, and keep the next step clear.</p><p>Our goal is not to replace professional services or emergency support. It is to make everyday help more visible, more human, and easier to coordinate across San José—especially for seniors and neighbors who are too often left out of the conversation.</p><div class="about-values"><div><strong>Listen first</strong><span>Every good match starts with understanding what someone actually needs.</span></div><div><strong>Make it simple</strong><span>Clear language, larger type, and helpful guidance belong to everyone.</span></div><div><strong>Build trust</strong><span>Safety, privacy, and respectful communication are part of the product.</span></div></div></div></div></section>
+    <footer class="site-footer"><div class="footer-top"><a class="brand light-brand" href="#home" aria-label="BulletinUs.org home"><span class="brand-mark">✦</span><span>BulletinUs<small>.org</small></span></a><p>Good help should be<br />easy to find.</p><div class="footer-links"><a href="#how-it-works">How BulletinUs works</a><a href="#about">About us</a><a href="#local">Safety & trust</a><a href="#local">Local resources</a><a href="mailto:hello@bulletinus.org">Contact us</a></div></div><div class="footer-bottom"><span>© 2026 BulletinUs.org</span><span>Built for San José neighborhoods</span><span><a href="#privacy">Privacy</a> · <a href="#terms">Terms</a></span></div></footer>
+
+    <div class="assistant" aria-live="polite"><button class="assistant-toggle" id="assistant-toggle" data-action="toggle-assistant" aria-expanded="false" aria-controls="assistant-panel"><span class="assistant-spark">✦</span><span>Need a hand?</span></button><div class="assistant-panel" id="assistant-panel" hidden><div class="assistant-heading"><div><div class="eyebrow">BulletinUs guide</div><strong>Hi — I’m here to help.</strong></div><button class="assistant-close" data-action="toggle-assistant" aria-label="Close assistant">×</button></div><p>Choose a question and I’ll point you in the right direction.</p><div class="assistant-questions"><button data-assistant-question="gettingStarted">How do I get started?</button><button data-assistant-question="messaging">How do messages work?</button><button data-assistant-question="referrals">How do perks work?</button><button data-assistant-question="safety">Is it safe?</button><button data-assistant-question="settings">Where are settings?</button></div><div id="assistant-response" class="assistant-response"><strong>Start here: ask for help or offer it.</strong></div></div></div>
+    <div class="modal-backdrop" id="modal-backdrop" hidden><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-close" data-action="close-modal" aria-label="Close">×</button><div id="modal-content"></div></div></div>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
